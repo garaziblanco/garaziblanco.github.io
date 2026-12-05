@@ -178,7 +178,8 @@ body, html {
 
 .pantalla-dos {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 2;
   width: 100%;
   height: 100vh;
   background-color: #2D2638;
@@ -251,21 +252,39 @@ body, html {
 }
 .avatar-marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 
-/* Burbujas */
-.burbuja { position: absolute; pointer-events: none; z-index: 1; user-select: none; }
-.burbuja-1 { width: 130px; top: 10%; left: 3%; }
-.burbuja-2 { width: 290px; bottom: -70px; left: 3%; }
-.burbuja-3 { width: 50px; bottom: 22%; left: 1.5%; }
-.burbuja-4 { width: 75px; bottom: 9%; left: 32%; }
-.burbuja-5 { width: 80px; top: 7%; right: 23%; }
-.burbuja-6 { width: 220px; top: 6%; right: 4%; }
-.burbuja-7 { width: 125px; top: 25%; right: 3%; }
-.burbuja-8 { width: 60px; bottom: 36%; right: 9%; }
-.burbuja-9 { width: 155px; bottom: 7%; right: 17%; }
-.burbuja-10 { width: 40px; bottom: 12%; right: 12%; }
+/* Burbujas con flotación orgánica */
+@keyframes flotarBurbuja {
+  0%, 100% {
+    transform: rotate(calc(var(--rot-base, 0deg) - 5deg)) scale(1);
+  }
+  50% {
+    transform: rotate(calc(var(--rot-base, 0deg) + 5deg)) scale(0.9);
+  }
+}
+
+.burbuja { 
+  position: absolute; 
+  pointer-events: none; 
+  z-index: 5; /* Por encima del fondo y del panel inferior */
+  user-select: none; 
+  animation: flotarBurbuja var(--duracion, 9s) ease-in-out var(--retraso, 0s) infinite;
+}
+
+.burbuja-1 { width: 130px; top: 10%; left: 3%; --rot-base: 0deg; --duracion: 10s; --retraso: -1s; }
+.burbuja-2 { width: 290px; bottom: -110px; left: 3%; --rot-base: 30deg; --duracion: 13s; --retraso: -4s; }
+.burbuja-3 { width: 50px; bottom: 22%; left: 1.5%; --rot-base: -45deg; --duracion: 8.5s; --retraso: -2.5s; }
+.burbuja-4 { width: 75px; bottom: 9%; left: 32%; --rot-base: -10deg; --duracion: 11s; --retraso: -6s; }
+.burbuja-5 { width: 80px; top: 7%; right: 23%; --rot-base: 75deg; --duracion: 9.5s; --retraso: -3s; }
+.burbuja-6 { width: 220px; top: 6%; right: 4%; --rot-base: 10deg; --duracion: 12.5s; --retraso: -7s; }
+.burbuja-7 { width: 125px; top: 25%; right: 3%; --rot-base: -120deg; --duracion: 10.5s; --retraso: -1.5s; }
+.burbuja-8 { width: 60px; bottom: 36%; right: 9%; --rot-base: 0deg; --duracion: 9s; --retraso: -5s; }
+.burbuja-9 { width: 155px; bottom: 7%; right: 17%; --rot-base: 140deg; --duracion: 11.5s; --retraso: -8s; }
+.burbuja-10 { width: 40px; bottom: 12%; right: 12%; --rot-base: -25deg; --duracion: 8s; --retraso: -3.5s; }
 
 /* Franja inferior */
 .barra-navegacion-espacio {
+  position: relative;
+  z-index: 1;
   width: 100%;
   min-height: 120px;
   background-color: #433854;
