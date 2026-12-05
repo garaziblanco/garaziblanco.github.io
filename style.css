@@ -10,7 +10,7 @@ html {
 
 body, html {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #2D2638; /* Color base general */
   color: #ffffff;
@@ -192,7 +192,7 @@ body, html {
 
 .contenedor-sobre-mi {
   position: relative;
-  z-index: 2;
+  z-index: 10; /* Por encima de las burbujas */
   width: 100%;
   max-width: 1400px;
   display: flex;
@@ -265,7 +265,7 @@ body, html {
 .burbuja { 
   position: absolute; 
   pointer-events: none; 
-  z-index: 5; /* Por encima del fondo y del panel inferior */
+  z-index: 1;
   user-select: none; 
   animation: flotarBurbuja var(--duracion, 9s) ease-in-out var(--retraso, 0s) infinite;
 }
@@ -284,16 +284,24 @@ body, html {
 /* Franja inferior */
 .barra-navegacion-espacio {
   position: relative;
-  z-index: 1;
+  z-index: 1; /* Mismo nivel que las burbujas; al ir después en el HTML, queda debajo de la estrella que baja desde pantalla-dos */
   width: 100%;
-  min-height: 120px;
+  min-height: 140px;
   background-color: #433854;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 1.5rem 2rem;
+  padding: 2rem;
+  scroll-snap-align: end; /* Ancla el imán al final de la página para que no rebote hacia arriba */
 }
-.contenedor-botones-nav { display: flex; gap: 1.5rem; }
+
+.contenedor-botones-nav {
+  position: relative;
+  z-index: 10; /* Botones siempre por encima de la punta de la estrella */
+  display: flex;
+  gap: 1.5rem;
+}
+
 .boton-nav {
   padding: 0.8rem 2.2rem;
   background-color: #F6D4FF;
