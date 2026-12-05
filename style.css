@@ -255,7 +255,7 @@ body, html {
 .burbuja { position: absolute; pointer-events: none; z-index: 1; user-select: none; }
 .burbuja-1 { width: 130px; top: 10%; left: 3%; }
 .burbuja-2 { width: 290px; bottom: -70px; left: 3%; }
-.burbuja-3 { width: 85px; bottom: 22%; left: 5%; }
+.burbuja-3 { width: 38px; bottom: 22%; left: 1.5%; }
 .burbuja-4 { width: 75px; bottom: 9%; left: 32%; }
 .burbuja-5 { width: 80px; top: 7%; right: 23%; }
 .burbuja-6 { width: 220px; top: 6%; right: 4%; }
