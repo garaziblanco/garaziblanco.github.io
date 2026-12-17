@@ -138,14 +138,41 @@ document.addEventListener("DOMContentLoaded", () => {
    ========================================================================== */
 // Archivos independientes para Accesorios y Ropa
 const recursosAvatar = {
-  accesorio: ["", "img/avatarBIEN/8_Accesorios/Accesorio1.png", "img/avatarBIEN/8_Accesorios/Accesorio2.png"],
-  ropa: ["img/avatarBIEN/3_Ropa/outfit1.png", "img/avatarBIEN/3_Ropa/outfit2.png"]
+  accesorio: [
+    "",
+    "img/avatarBIEN/8_Accesorios/Accesorio1.png",
+    "img/avatarBIEN/8_Accesorios/Accesorio2.png",
+    "img/avatarBIEN/8_Accesorios/Accesorio3.png",
+    "img/avatarBIEN/8_Accesorios/Accesorio4.png",
+    "img/avatarBIEN/8_Accesorios/Accesorio5.png",
+    "img/avatarBIEN/8_Accesorios/Accesorio6.png",
+    "img/avatarBIEN/8_Accesorios/Accesorio7.png"
+  ],
+  ropa: [
+    "img/avatarBIEN/3_Ropa/outfit1.png",
+    "img/avatarBIEN/3_Ropa/outfit2.png",
+    "img/avatarBIEN/3_Ropa/outfit3.png",
+    "img/avatarBIEN/3_Ropa/outfit4.png",
+    "img/avatarBIEN/3_Ropa/outfit5.png"
+  ]
 };
 
 // Archivos vinculados para la Expresión (Color y Línea cambian a la vez)
 const recursosExpresion = {
-  color: ["img/avatarBIEN/5_CaraColor/Cara1Color.png", "img/avatarBIEN/5_CaraColor/Cara2Color.png"],
-  linea: ["img/avatarBIEN/7_LineaCara/Cara1Linea.png", "img/avatarBIEN/7_LineaCara/Cara2Linea.png"]
+  color: [
+    "img/avatarBIEN/5_CaraColor/Cara1Color.png",
+    "img/avatarBIEN/5_CaraColor/Cara2Color.png",
+    "img/avatarBIEN/5_CaraColor/Cara3Color.png",
+    "img/avatarBIEN/5_CaraColor/Cara4Color.png",
+    "img/avatarBIEN/5_CaraColor/Cara5Color.png"
+  ],
+  linea: [
+    "img/avatarBIEN/7_LineaCara/Cara1Linea.png",
+    "img/avatarBIEN/7_LineaCara/Cara2Linea.png",
+    "img/avatarBIEN/7_LineaCara/Cara3Linea.png",
+    "img/avatarBIEN/7_LineaCara/Caea4Linea.png",
+    "img/avatarBIEN/7_LineaCara/Cara5Linea.png"
+  ]
 };
 
 let indicesAvatar = { accesorio: 1, expresion: 0, ropa: 0 };
@@ -173,6 +200,21 @@ function cambiarItem(categoria, direccion) {
     aplicarCapa(`capa-${categoria}`, lista[indicesAvatar[categoria]]);
   }
 }
+
+function inicializarAvatarAleatorio() {
+  if (!document.getElementById("capa-ropa")) return;
+
+  indicesAvatar.accesorio = Math.floor(Math.random() * recursosAvatar.accesorio.length);
+  indicesAvatar.ropa = Math.floor(Math.random() * recursosAvatar.ropa.length);
+  indicesAvatar.expresion = Math.floor(Math.random() * recursosExpresion.color.length);
+
+  aplicarCapa("capa-accesorio", recursosAvatar.accesorio[indicesAvatar.accesorio]);
+  aplicarCapa("capa-ropa", recursosAvatar.ropa[indicesAvatar.ropa]);
+  aplicarCapa("capa-cara-color", recursosExpresion.color[indicesAvatar.expresion]);
+  aplicarCapa("capa-linea-cara", recursosExpresion.linea[indicesAvatar.expresion]);
+}
+
+document.addEventListener("DOMContentLoaded", inicializarAvatarAleatorio);
 
 /* ==========================================================================
    2. MENÚ LATERAL (Hamburguesa)
