@@ -202,11 +202,11 @@ const proyectos = [
     categoria: { es: "Diseño de Personajes", en: "Character Design" },
     miniatura: "img/proyectos/Abby/1.png",
     descripcion: { 
-      es: "Diseño de personaje original inspirado en la morfología y patrones de distintas especies de escarabajos, fusionado con una estética urbana y alternativa.<br><br>El proceso abarca desde la exploración inicial de siluetas y armas integradas en el peinado hasta el turnaround, la paleta de color, texturas y el renderizado final en pose dinámica.", 
-      en: "Original character design inspired by the morphology and patterns of different beetle species, fused with an urban and alternative aesthetic.<br><br>The process covers everything from initial silhouette and hair-integrated weapon exploration to the turnaround, color palette, textures, and final dynamic pose render." 
+      es: "Diseño de personaje original inspirado en la morfología y patrones de distintas especies de escarabajos, fusionado con una estética urbana y alternativa, con inspiración en la moda del K-pop y el Superpop.", 
+      en: "Original character design inspired by the morphology and patterns of different beetle species, fused with an urban and alternative aesthetic, drawing inspiration from K-pop and Superpop fashion." 
     },
     imagenes: [
-      { url: "img/proyectos/Abby/1.png", pie: { es: "Lámina final de personaje: turnaround frontal y trasero, paleta de color, referencias de escarabajos, muestra de textura y render final.", en: "Final character sheet: front and back turnaround, color palette, beetle references, texture swatch, and final render." } },
+      { url: "img/proyectos/Abby/1.png" },
       { url: "img/proyectos/Abby/2.png", pie: { es: "Exploración de siluetas y conceptos previos: pruebas de vestuario y variantes de armas en las trenzas.", en: "Silhouette exploration and early concepts: outfit tests and braided weapon variations." } },
       { url: "img/proyectos/Abby/3.png", pie: { es: "Proceso de renderizado de la ilustración final: lineart, valores en escala de grises y color final.", en: "Final illustration rendering process: lineart, grayscale values, and final color." } }
     ]
