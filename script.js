@@ -339,6 +339,21 @@ const proyectos = [
     ]
   },
   {
+    id: "proyecto-9",
+    titulo: { es: "Taberna Medieval: Diseño de Interior", en: "Medieval Tavern: Interior Design" },
+    categoria: { es: "Concept Art / Entornos 3D", en: "Concept Art / 3D Environment" },
+    miniatura: "img/proyectos/taverna/finalTaverna.png",
+    descripcion: { 
+      es: "Concept de interior de una taberna de fantasía. Modelado y renderizado base en Blender, con overpaint final, iluminación y detalles en Clip Studio Paint.", 
+      en: "Interior concept for a fantasy tavern. Base modeling and rendering in Blender, finished with overpainting, lighting, and details in Clip Studio Paint." 
+    },
+    imagenes: [
+      { url: "img/proyectos/taverna/finalTaverna.png", pie: { es: "Resultado final con overpaint en Clip Studio Paint y vistas de detalle.", en: "Final result with overpaint in Clip Studio Paint and detail views." } },
+      { url: "img/proyectos/taverna/3dBase.png", pie: { es: "Render base con texturas e iluminación inicial en Blender.", en: "Base render with textures and initial lighting in Blender." } },
+      { url: "img/proyectos/taverna/3dSinTexturas.png", pie: { es: "Bloqueo y modelado 3D sin texturas.", en: "3D blockout and modeling without textures." } }
+    ]
+  },
+  {
     id: "proyecto-5",
     titulo: { es: "Catpuccino: Diseño de Personaje Principal", en: "Catpuccino: Main Character Design" },
     categoria: { es: "Concept Art / Ilustración", en: "Concept Art / Illustration" },
@@ -349,7 +364,7 @@ const proyectos = [
     },
     enlaces: [{ texto: { es: "Jugar en itch.io ↗", en: "Play on itch.io ↗" }, url: "https://mangostudiourjc.itch.io/catpuccino" }],
     imagenes: Array.from({ length: 4 }, (_, i) => ({ url: `img/proyectos/CatpuccinoPersonaje/catPersonaje (${i + 1}).png` }))
-  },
+  }/*,
   {
     id: "proyecto-6",
     titulo: { es: "Diseño de Mapa para Shooter", en: "Shooter Map Design" },
@@ -361,7 +376,7 @@ const proyectos = [
       { url: "img/proyectos/MapaVal/mapaVal (1).jpg", pie: { es: "Callout sheet de arquitectura y props de entorno.", en: "Architecture and environment prop callout sheet." } },
       { url: "img/proyectos/MapaVal/mapaVal (3).jpg", pie: { es: "Foliage sheet y ambientación natural.", en: "Foliage sheet and natural ambiance." } }
     ]
-  }
+  }*/
 ];
 
 /* ==========================================================================
